@@ -2,19 +2,26 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
-import taskRoutes from './routes/task.route.js';
+dotenv.config();
+
+import taskRoutes from "./routes/task.route.js";
 import { config } from "./config/index.js";
 import { connectDB } from "./config/db.js";
 import { errorHandler } from "./middleware/error.js";
 
-dotenv.config();
-
 const app = express();
 
-app.use('/api/tasks', taskRoutes); // task routes
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 
-app.use(cors()); // cors middleware
 app.use(express.json()); // json body parser middleware
+app.use("/api/tasks", taskRoutes); // task routes
 
 connectDB();
 
@@ -25,6 +32,6 @@ process.on("unhandledRejection", (err) => {
   process.exit(1);
 });
 
-app.listen(config.port, () => {
-  console.log(`Server is running on port ${process.env.PORT}`);
+app.listen(config.PORT, () => {
+  console.log(`Server is running on port ${config.PORT}`);
 });

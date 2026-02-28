@@ -1,8 +1,5 @@
 import mongoose from "mongoose";
-import dotenv from "dotenv";
-import { config } from "../config/index.js";
-
-dotenv.config();
+import { config } from "./index.js";
 
 // connect to MongoDB atlas
 export const connectDB = async () => {

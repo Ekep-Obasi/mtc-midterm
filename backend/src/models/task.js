@@ -2,7 +2,6 @@ import mongoose from "mongoose";
 
 const TaskSchema = new mongoose.Schema(
   {
-    id: { type: String, required: true, unique: true, trim: true },
     title: {
       type: String,
       required: true,
@@ -32,7 +31,7 @@ const TaskSchema = new mongoose.Schema(
     },
     createdAt: { type: Date, default: Date.now },
   },
-  { timestamps: true },
+  { versionKey: false },
 );
 
 export const taskStatuses = {
