@@ -7,10 +7,6 @@ export const errorHandler = (err, req, res, next) => {
     });
   }
 
-  if (err.name === "CastError" && err.path === "_id") {
-    return res.status(400).json({ error: "Invalid task id" });
-  }
-
   return res
     .status(err.statusCode || 500)
     .json({ error: err.message || "Internal server error" });

@@ -20,7 +20,7 @@ app.use(
   }),
 );
 
-app.use(express.json()); // json body parser middleware
+app.use(express.json());
 app.use("/api/tasks", taskRoutes); // task routes
 
 connectDB();

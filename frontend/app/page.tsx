@@ -37,14 +37,16 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 mt-30">
       {error && <p className="text-red-600 text-center">{error}</p>}
       <TaskForm onCreate={handleCreateTask} />
-      <TaskList
-        tasks={tasks}
-        onStatusChange={handleStatusChange}
-        onDelete={handleDeleteTask}
-      />
+      <div className="flex justify-center">
+        <TaskList
+          tasks={tasks}
+          onStatusChange={handleStatusChange}
+          onDelete={handleDeleteTask}
+        />
+      </div>
     </div>
   );
 }

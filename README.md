@@ -16,12 +16,6 @@ MONGO_URI=your_mongodb_connection_string
 PORT=3001
 ```
 
-## Port Configuration
-
-- Backend: `http://localhost:3001`
-- Frontend: `http://localhost:3000`
-- Frontend API env (`frontend/.env`):
-
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:3001
 ```
@@ -30,11 +24,3 @@ NEXT_PUBLIC_API_URL=http://localhost:3001
 
 - Backend: `cd backend && npm run dev`
 - Frontend: `cd frontend && npm run dev`
-
-## Required Screenshots to Submit
-
-- MongoDB data persistence
-- Task creation
-- Task retrieval
-- Task status update
-- Task deletion
