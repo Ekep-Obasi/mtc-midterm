@@ -1,4 +1,4 @@
-import TaskModel from "../models/task";
+import TaskModel from "../models/task.js";
 
 export class TaskRepository {
   constructor() {

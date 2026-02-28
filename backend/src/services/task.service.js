@@ -1,46 +1,27 @@
-import { TaskRepository } from "../repositories/task.repository";
-import { statusTransitions } from "../models/task";
+import { TaskRepository } from "../repositories/task.repository.js";
 
 export class TaskService {
-    constructor(taskRepository) {
-        this.taskRepository = new TaskRepository();
-    }
-    
-    async createTask(task) {
-        return await this.taskRepository.createTask(task);
-    }
-    
-    async getTasks() {
-        return await this.taskRepository.getTasks();
-    }
-    
-    async getTaskById(id) {
-        return await this.taskRepository.getTaskById(id);
-    }
-    
-    async updateTaskStatus(id, status) {
-        const task = await this.taskRepository.getTaskById(id);
+  constructor(taskRepository) {
+    this.taskRepository = new TaskRepository();
+  }
 
-        if (!task) {
-            throw new Error("Task not found");
-        }
+  async createTask(task) {
+    return await this.taskRepository.createTask(task);
+  }
 
-        const allowedStatuses = statusTransitions[task.status];
+  async getTasks() {
+    return (await this.taskRepository.getTasks()) ?? [];
+  }
 
-        if (!allowedStatuses.includes(status)) {
-            throw new Error(
-                `Invalid status transition from ${task.status} to ${status}`,
-            );
-        }
+  async getTaskById(id) {
+    return (await this.taskRepository.getTaskById(id)) ?? null;
+  }
 
-        return await this.taskRepository.updateTaskStatus(id, status);
-    }
-    
-    async deleteTask(id) {
-        const task = await this.taskRepository.getTaskById(id);
+  async updateTaskStatus(id, status) {
+    return (await this.taskRepository.updateTaskStatus(id, status)) ?? null;
+  }
 
-        if (!task) return null;
-
-        return await this.taskRepository.deleteTask(id);
-    }
+  async deleteTask(id) {
+    return (await this.taskRepository.deleteTask(id)) ?? null;
+  }
 }

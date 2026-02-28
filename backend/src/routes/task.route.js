@@ -1,6 +1,5 @@
 import express from "express";
-import { TaskController } from "../controller/task.controller";
-import task from "../models/task";
+import { TaskController } from "../controller/task.controller.js";
 
 const router = express.Router();
 
